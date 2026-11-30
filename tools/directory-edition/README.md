@@ -4,7 +4,7 @@ A free job search plugin for job seekers. Find out if you're a match before you 
 
 Paste a job posting and Recruiter BFF checks the key requirements against your resume, scores the match from 1 to 5, names the gaps, and tells you to apply or skip. When you land the interview, it hands you a guide built from your own background. A story bank keeps your best answers, so you don't write them from scratch for every application.
 
-This is the **Claude plugin directory edition**: the eight skills and nothing else. The full edition, with versions for **Codex** and **ChatGPT** and a no-install kit for any AI chat, is on GitHub: https://github.com/kevinmmiddleton/recruiter-bff
+This is the **Claude plugin directory edition**: the eight skills and nothing else. Claude keeps your tracker, contacts, and scan history with its own file tools, carefully and with a read-back after every change, instead of the full edition's small built-in code helpers. The full edition, with versions for **Codex** and **ChatGPT** and a no-install kit for any AI chat, is on GitHub: https://github.com/kevinmmiddleton/recruiter-bff
 
 ## Try it
 

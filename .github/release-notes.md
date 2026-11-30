@@ -1,6 +1,6 @@
-# Recruiter BFF 1.1.3: Directory ready
+# Recruiter BFF 1.1.4: Directory edition without code
 
-Recruiter BFF is getting ready for Anthropic's Claude plugin directory: a `directory/` edition with just the skills, plus a documentation link, a help link, and a privacy policy in the plugin's listing details. Every surface now says who it's for: "A free job search plugin for job seekers." Nothing changes in how it works.
+The Claude plugin directory edition now has Claude edit your tracker, contacts, and scan history with its own file tools instead of running code, the way the directory asks of publishers that aren't verified. The full plugin, the downloads, and Codex are unchanged.
 
 **Claude desktop app (paid Claude plan):** download `recruiter-bff.plugin`, then in the Claude app open Customize, then Plugins, click + Add, choose Upload plugin, and pick the file. Updates keep everything you've saved.
 
