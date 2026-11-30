@@ -1,7 +1,7 @@
 {
   "name": "recruiter-bff",
   "displayName": "Recruiter BFF",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "license": "MIT",
   "description": "A free job search plugin for job seekers. Paste a job posting and Recruiter BFF tells you if you're a match before you apply: a score from 1 to 5, the key requirements checked against your resume, and a straight answer to apply or skip. Land the interview and RBFF builds your guide from your own background. A story bank keeps your best answers. RBFF also finds fresh roles, tracks your applications, and helps with your resume and LinkedIn. Free, in plain files you own.",
   "author": {
@@ -24,5 +24,8 @@
     "recruiting",
     "on-demand"
   ],
-  "icon": "./assets/brand/png/recruiter-bff-app-icon-1024.png"
+  "icon": "./assets/brand/png/recruiter-bff-app-icon-1024.png",
+  "documentationUrl": "https://middleton.io/recruiter-bff/",
+  "supportUrl": "https://github.com/kevinmmiddleton/recruiter-bff/issues",
+  "privacyPolicyUrl": "https://middleton.io/recruiter-bff/privacy.html"
 }

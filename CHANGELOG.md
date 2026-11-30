@@ -1,8 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.1.3
 
-Copy only: every surface now says who Recruiter BFF is for.
+Ready for Anthropic's Claude plugin directory, and every surface now says who Recruiter BFF is for. Nothing changes in how it works.
+
+- **Claude plugin directory edition:** a new `directory/` folder with just the eight skills, the manifest, the icon, and its own README, built from this repo's sources by `tools/build.py` (`--check` keeps it current, `--test` keeps it within the directory's rules). The directory takes scripts and most file types only from verified publishers, and the repo root carries build tools and brand sources. The full plugin, the `.plugin` download, Codex, and the no-install kit are unchanged.
+- **Listing details:** the plugin now names its documentation (the landing page), where to get help (GitHub issues), and its [privacy policy](https://middleton.io/recruiter-bff/privacy.html). The README's file section links the privacy policy.
+- **Try it:** the README opens with three things to say first: score a posting, build an interview guide, scan for new roles.
+- **No more `favicon.ico`** in the brand kit. The directory holds non-image files like it for a reviewer, and the site uses `favicon.svg`.
 
 - **New tagline:** "Every job seeker needs a Recruiter BFF to help them land the right job." It replaces "A recruiter that works for you." on every banner (re-rendered with `tools/brand/build_banners.py`, which now breaks a long tagline into two balanced lines) and in the README banner's alt text.
 - **The description opens with "A free job search plugin for job seekers."** In the plugin manifest, both marketplace files, the Codex listing, and the README's first line. New keywords: `job seekers`, `job seeker`.
