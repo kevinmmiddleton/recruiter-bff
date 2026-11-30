@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.4
+
+The Claude plugin directory edition no longer asks Claude to save and run code. Nothing changes in the full plugin.
+
+- **Directory edition only:** the tracker, contacts, and scan-history guides now tell Claude to make each change with its own file tools (read the whole file, change only what was asked, keep every row and any columns you added, write it back, read it back) instead of running the full edition's Python helpers. The directory's check flagged those helpers as code to download and run. The same safety rules carry over: a missing file is never treated as empty, a file that isn't UTF-8 or has run-together rows is left alone until you fix it, and a backup comes first before any repair.
+- **The full plugin keeps its helpers,** with their 134 automatic checks, in Claude Cowork, Codex, and the `.plugin` download.
+
 ## 1.1.3
 
 Ready for Anthropic's Claude plugin directory, and every surface now says who Recruiter BFF is for. Nothing changes in how it works.
