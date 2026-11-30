@@ -1,6 +1,6 @@
-# Recruiter BFF 1.1.2: Windows fixes
+# Recruiter BFF 1.1.3: Directory ready
 
-Fixes from a Windows test in the ChatGPT app's Codex. The tracker now stops instead of saving a file a spreadsheet app scrambled (LibreOffice with Semicolon ticked as a separator splits your notes into extra columns), and the guide says how to open it there. Setup recognizes another Windows Python error. Scheduled reminders say where to find them, and the calendar reminder reaches your phone.
+Recruiter BFF is getting ready for Anthropic's Claude plugin directory: a `directory/` edition with just the skills, plus a documentation link, a help link, and a privacy policy in the plugin's listing details. Every surface now says who it's for: "A free job search plugin for job seekers." Nothing changes in how it works.
 
 **Claude desktop app (paid Claude plan):** download `recruiter-bff.plugin`, then in the Claude app open Customize, then Plugins, click + Add, choose Upload plugin, and pick the file. Updates keep everything you've saved.
 
@@ -10,4 +10,4 @@ Fixes from a Windows test in the ChatGPT app's Codex. The tracker now stops inst
 
 **ChatGPT or any AI chat (no install):** download `recruiter-bff-no-install-kit.zip` and follow the README inside.
 
-It works best on a paid ChatGPT plan. It never applies for you or contacts anyone.
+Codex works best on a paid ChatGPT plan. It never applies for you or contacts anyone.

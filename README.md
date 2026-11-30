@@ -18,6 +18,14 @@ It's a free plugin for **Claude Cowork** (with a paid Claude plan and the Claude
 
 It runs when you ask, on a normal laptop. Nothing to host: no servers of your own, no scrapers, no always-on machine.
 
+## Try it
+
+Say **"set up my job search"** and paste your resume first. Then try:
+
+- **"Score this posting against my resume:"** and paste a job posting. You get a 1 to 5 match, the key requirements checked against your background, and a straight apply or skip.
+- **"Build my interview guide for [company]"** when you land the interview.
+- **"Scan for new roles"** to check your saved searches for fresh postings.
+
 ## Walk in prepared
 
 <p align="center"><img src="https://github.com/kevinmmiddleton/recruiter-bff/raw/main/assets/brand/marketing/recruiter-bff-guide-wd-ice.gif" alt="Someone asks Recruiter BFF to prep them for an interview with Fernhill, and it builds a guide for the Senior PM, Growth role: the role in plain words, their fit, and their gap, with the question to expect and how to answer it." width="720"></p>
@@ -183,7 +191,7 @@ job-search/
     └── <company>/        # job-post.md, fit-check.md, interview-guide.md
 ```
 
-**Your files are yours.** There's no Recruiter BFF server. Your assistant (Claude or Codex) reads these files when you ask, the way it reads anything else you share with it, and writes to them only while doing something you asked for. Installing a new version replaces the plugin's skills and keeps everything you've saved. Everything is plain markdown and CSV, so if you stop using the plugin tomorrow, it's all still readable.
+**Your files are yours.** There's no Recruiter BFF server. Your assistant (Claude or Codex) reads these files when you ask, the way it reads anything else you share with it, and writes to them only while doing something you asked for. Installing a new version replaces the plugin's skills and keeps everything you've saved. Everything is plain markdown and CSV, so if you stop using the plugin tomorrow, it's all still readable. The full [privacy policy](https://middleton.io/recruiter-bff/privacy.html) is one short page.
 
 **Coming from 0.4?** The first time you ask it to save something in 1.0, it gives your files the names above if it can, and tells you which ones it renamed. Just asking what's in your pipeline never renames anything, and files you wrote yourself are renamed only if you say yes. Where it can't rename files (Cowork can't from every session), it keeps your current names, which work just as well, and tells you once how to rename them yourself if you'd like. The first time it updates your tracker, it adds two columns: the furthest stage each role reached, and the date of the next thing, filled in from your notes only when a note names one clear upcoming date. The first time it updates your profile, it moves it to the new section names. It tells you each time. Your notes, answers, and entries stay as you wrote them.
 

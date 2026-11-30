@@ -28,6 +28,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import directory_edition  # noqa: E402
 NAME = "recruiter-bff"
 OLD_NAME = "job-search-agent"   # the 0.4.0 rename: releases also carry an identical file under the old name
 SKILLS = ROOT / "skills"
@@ -116,6 +118,8 @@ def write_derived() -> None:
             with open(p, "w", encoding="utf-8", newline="\n") as fh:
                 fh.write(text)
             print("wrote", rel)
+    for rel in directory_edition.write():
+        print("directory edition:", rel)
 
 
 def check() -> int:
@@ -127,6 +131,9 @@ def check() -> int:
         if not (ROOT / rel).exists():
             print("missing image the Codex manifest names:", rel)
             bad.append(rel)
+    for rel in directory_edition.stale():
+        print("stale: directory/" + rel)
+        bad.append(rel)
     if bad:
         print("Run: python3 tools/build.py   (then commit the changes)")
         return 1
@@ -138,6 +145,11 @@ def test() -> int:
     rc = 0
     rc |= run([sys.executable, str(ROOT / "tools" / "check_snippets.py")])
     rc |= check_copy()
+    problems = directory_edition.lint()
+    for msg in problems:
+        print("  FAIL ", "directory/" + msg)
+    print(f"directory edition: {'ok' if not problems else str(len(problems)) + ' problem(s)'}")
+    rc |= 1 if problems else 0
     print("ALL TESTS PASSED" if rc == 0 else "SOME TESTS FAILED")
     return 1 if rc else 0
 
