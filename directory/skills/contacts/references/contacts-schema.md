@@ -26,11 +26,11 @@
 
 ## Getting the LinkedIn connections export
 
-The user downloads it themselves; it takes a few minutes:
+The user requests it themselves; it takes a few minutes:
 
 1. On LinkedIn: **Me > Settings & Privacy > Data privacy > Get a copy of your data.**
 2. Choose **"Want something in particular?"**, tick **Connections**, and request the archive.
-3. LinkedIn emails a download link, usually within about 10 minutes. The file inside is `Connections.csv`.
+3. LinkedIn emails them when the copy is ready, usually within about 10 minutes, with a link to get it. The file inside is `Connections.csv`.
 4. Save it into the folder you use for your job search (anywhere in it is fine; `job-search/` is tidy).
 
 The file starts with a few lines of notes from LinkedIn, then a header row: `First Name, Last Name, URL, Email Address, Company, Position, Connected On`. Email is usually blank. Company and Position are whatever each person last put on their profile, so they can be out of date.
@@ -50,7 +50,7 @@ Matches the export against the companies the user is pursuing and adds only thos
 6. **Write the whole file back,** with the header first (`name,company,title,tags,closeness,linkedin_url,last_contact,next_move,next_date,notes,source`, then any columns the user added), and quote any value holding a comma, a quote, or a line break. Read it back and check the row count went up by exactly the number you added.
 7. **Report:** how many connections you read and how many you added, by company. Then list **near misses** to ask about: a connection's cleaned company that starts with a tracked company's cleaned name and a space ("Fernhill Partners" for "Fernhill"). Never add those without a yes.
 
-Small startups often aren't in an export at all, and titles are whatever people last put on their profile. Re-run the import when the user downloads a fresh export or the tracker grows.
+Small startups often aren't in an export at all, and titles are whatever people last put on their profile. Re-run the import when the user gets a fresh export or the tracker grows.
 
 After the import, walk through the matches with the user, company by company, recruiters first, then people in the user's own function, then leaders, then everyone else: "Do you actually know Priya? How well?" Set `closeness` from their answers. Everyone they don't recognize stays `never-spoke`.
 

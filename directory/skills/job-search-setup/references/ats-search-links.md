@@ -4,7 +4,7 @@ Lots of roles are posted directly on a company's job site (Ashby, Greenhouse, Le
 
 ## Why the browser, not an API
 
-Google's normal **web search** (in the user's browser) supports the `site:` operator, `OR`, and a recency filter (`tbs=qdr:`), all for free: no key, no account, no billing. (Paid SERP APIs gate exactly these operators behind their paid tiers; don't send the user down that road. The browser does it for free and better.) This keeps the feature true to the plugin: no infrastructure, no credentials.
+Google's normal **web search** (in the user's browser) supports the `site:` operator, `OR`, and a recency filter (`tbs=qdr:`), all for free: no key, no account, no billing. (Paid SERP APIs gate exactly these operators behind their paid tiers; don't send the user down that road. The browser does it for free and better.) This keeps the feature true to the plugin: no infrastructure, no sign-ins or keys.
 
 ## The ATS domains
 
