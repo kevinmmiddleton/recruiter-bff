@@ -16,6 +16,8 @@ OUT = ROOT / "directory"
 SRC = ROOT / "tools" / "directory-edition"
 ICON_SRC = ROOT / "assets" / "brand" / "png" / "recruiter-bff-app-icon-1024.png"
 ICON = "assets/icon.png"
+# The edition's own version: a patch release can reword directory/ without a new full-plugin release.
+VERSION = "1.1.5"
 
 # (file, old, new): text this edition says differently. Each old must still match, or the build stops.
 EDITS = [
@@ -75,6 +77,62 @@ EDITS = [
 COMMON = [
     ("Use the file tool, or Python with `encoding=\"utf-8\"` (`Set-Content -Encoding utf8` if it has to be PowerShell), and read files with `Get-Content -Encoding UTF8`.",
      "Use the file tool, which writes UTF-8."),
+    # the directory policy check flags the name PowerShell and the > and >> signs
+    ("- Never save a file with PowerShell's `>` or `>>`: on Windows that writes a format other apps misread. Use the file tool, which writes UTF-8.",
+     "- Always save files with the file tool, which writes UTF-8. On Windows, other ways of saving can write a format other apps misread."),
+]
+
+# (file, old, new): wording the directory policy check flags (refused 1.1.4, 2026-12-20). Applied after EDITS.
+POLICY_EDITS = [
+    ('skills/job-search-automation/SKILL.md', "In Cowork the shell runs on Anthropic's servers, so its `pwd` isn't the user's folder; don't use it.", "In Cowork, your own working space runs on Anthropic's servers and isn't the user's folder; don't use its path."),
+    ('skills/job-search-automation/SKILL.md', '**The Codex CLI** (Codex in a terminal) has none.', '**The Codex CLI** has none.'),
+    ('skills/job-search-automation/SKILL.md', "6. **Say what the sandbox allows.** Scheduled tasks run with the user's default sandbox setting.", "6. **Say what Codex's permissions allow.** Scheduled tasks run with the user's default permission setting."),
+    ('skills/job-search-automation/SKILL.md', "Codex reads a file called `AGENTS.md` in the folder it's opened in at the start of every session. With a yes, add this section to `AGENTS.md` in the folder that holds `job-search/` (create the file if there isn't one;", "Codex reads its project instructions file (the one Codex looks for in the folder it's opened in) at the start of every session. With a yes, add this section to that instructions file in the folder that holds `job-search/` (create it, under the name Codex looks for, if there isn't one;"),
+    ('skills/job-search-automation/SKILL.md', "If you can run commands on their computer, offer to open it for them (`open` on a Mac, `start` on Windows), which brings up their calendar's add screen;", "If you can open files on their computer, offer to open it for them, which brings up their calendar's add screen;"),
+    ('skills/job-search-automation/SKILL.md', '"stop my reminders" removes the `AGENTS.md` section', '"stop my reminders" removes the check-in section from Codex\'s instructions file'),
+    ('skills/job-search-automation/SKILL.md', "an always-on computer runs a scheduled script that loads the job board in a headless browser, classifies each role with a cheap model call against the user's preferences,", "an always-on computer runs a small program on a schedule that loads the job board in a browser it controls, sorts each role with a small, cheap AI model against the user's preferences,"),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', '```\nScheduler (fires 2x/day)\n   |\n   v\nOrchestrator script\n   |\n   - Fetch: headless browser loads your saved search -> raw HTML\n   - Extract: parse HTML into structured job cards (cuts ~200KB -> ~35KB)\n   - Pre-filter (no model): drop URLs/companies/roles already seen\n   - Classify: one cheap LLM API call tags each role INCLUDE/EXCLUDE/STRONG\n   - Assemble: rebuild matches with real URLs, write to a tracker\n   - Notify: push the matches to you (text / email / chat)\n   - Log: append metrics for debugging\n```', 'A timer starts a small program twice a day. Each run:\n\n1. **Fetch:** a browser the program controls loads your saved search and keeps the page.\n2. **Extract:** pull the job cards out of the page (about 200KB of page becomes about 35KB of cards).\n3. **Pre-filter (no model):** drop links, companies, and roles already seen.\n4. **Classify:** one small AI model request tags each role INCLUDE, EXCLUDE, or STRONG.\n5. **Assemble:** rebuild the matches with their real links and write them to a tracker.\n6. **Notify:** send the matches to you (text, email, or chat).\n7. **Log:** keep a line of numbers per run for checking its health.'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', '**2. A scheduler.** Whatever your OS offers: cron (Linux), launchd or the Shortcuts app (macOS), Task Scheduler (Windows). Fires the orchestrator on a cadence. Watch out for: the machine being asleep, network not ready on wake (add DNS retries), and overlapping runs.', "**2. A scheduler.** The one built into your computer's operating system. Starts the program on a cadence. Watch out for: the machine being asleep, the network not being ready right after it wakes (retry a few times), and runs that overlap."),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', '**3. A fetcher (headless browser).** The hard part. Job boards render results with JavaScript and actively discourage scraping, so a plain HTTP fetch returns an empty shell. You need a real browser driven headlessly (e.g., Playwright with headless Chromium).', '**3. A fetcher (a browser the program drives).** The hard part. Job boards build their results inside the page and actively discourage scraping, so a plain page fetch comes back empty. You need a real browser that the program drives on its own, with nothing on screen.'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', '**4. An extractor.** Parse the fetched HTML into clean records (company, title, location, URL). Multiple strategies (data attributes, href patterns, embedded JSON) give resilience when one breaks.', '**4. An extractor.** Turn the fetched page into clean records (company, title, location, link). Having more than one way to find the cards keeps it working when one breaks.'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', '(a running list of URLs and company|role pairs)', '(a running list of links and company and role pairs)'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', '**6. A classifier (cheap LLM API).**', '**6. A classifier (a small, cheap AI model).**'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', 'A clear system instruction ("classify every role, never refuse, when in doubt INCLUDE") matters.', 'A clear standing instruction to the model ("classify every role, never refuse, when in doubt INCLUDE") matters.'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', "Don't trust the model's echoed URLs; carry the real ones from the extractor.", "Don't trust links the model repeats back; carry the real ones from the extractor."),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', "A lightweight SQL database is plenty; a single computer doesn't need anything fancy.", "A small, simple database is plenty; a single computer doesn't need anything fancy."),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', 'On macOS this can be the Shortcuts app sending iMessage via a tiny localhost bridge; elsewhere, an email API or a chat webhook.', "On a Mac this can be the Shortcuts app sending an iMessage; elsewhere, an email service or a chat app's message feature."),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', 'to fix extraction when the board changes its markup.', 'to fix extraction when the board changes its pages.'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', 'a weekend or two for someone comfortable with a scripting language and a headless browser. Longer if the fetch/auth fights back.', 'a weekend or two for someone comfortable writing small programs and driving a browser from one. Longer if the fetching or sign-in fights back.'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', '~$1–2/month in API calls; plus hardware or a small VM.', 'about $1 to $2 a month in model costs, plus hardware or a small cloud computer.'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', 'when the board changes its HTML, and to refresh any login session', 'when the board changes its pages, and to refresh any login session'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', 'Feeding raw HTML to a model is the single biggest waste;', 'Feeding whole raw pages to a model is the single biggest waste;'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', 'or a small cloud VM.', 'or a small cloud computer.'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', 'or a few dollars a month for a VM.', 'or a few dollars a month for a cloud computer.'),
+    ('skills/job-search-automation/references/full-pipeline-blueprint.md', 'More frequency ≠ more signal.', "Scanning more often doesn't find more."),
+    ('skills/job-search-setup/SKILL.md', "in Codex, Claude Code, or another coding agent, the folder you're working in.", "in Codex, Claude Code, or a similar coding app, the folder you're working in."),
+    ('skills/job-search-setup/SKILL.md', 'In Codex or another coding agent, say instead:', 'In Codex or a similar coding app, say instead:'),
+    ('skills/job-search-setup/SKILL.md', '3. Nothing to install: the tracker and contacts', '3. No extra tools needed: the tracker and contacts'),
+    ('skills/job-search-setup/SKILL.md', "**If you can't rename** (the shell can't reach the folder, as in Cowork's cloud sessions, and the file tools can't rename or delete files),", "**If you can't rename** (as in Cowork's cloud sessions, where the file tools can't rename or delete files),"),
+    ('skills/job-search-setup/SKILL.md', "If you can't copy files from here (the shell can't reach the folder, and the file tools can't copy a PDF or Word file),", "If you can't copy files from here (the file tools can't copy a PDF or Word file),"),
+    ('skills/job-search-setup/SKILL.md', "Use the AskUserQuestion tool for multiple-choice parts where it helps; if it isn't available,", "Use this app's multiple-choice question tool for multiple-choice parts where it helps; if there isn't one,"),
+    ('skills/application-tracker/SKILL.md', '(some setups sandbox it; in Codex, its sandbox or approval setting can refuse a write)', '(some setups limit it; in Codex, its permission settings can refuse a write)'),
+    ('skills/application-tracker/SKILL.md', '**Booked vs. happened.** `furthest_stage` counts only rounds that have taken place. When a round is booked, update with `completed = False`; when the user reports it happened (usually in a debrief), run the update again with the same status and `completed = True`.', "**Booked vs. happened.** `furthest_stage` counts only rounds that have taken place. When a round is booked, set the status and `next_date` but leave `furthest_stage` where it is; when the user reports it happened (usually in a debrief), raise `furthest_stage` to that round's stage and clear its `next_date` (or set the next one)."),
+    ('skills/application-tracker/SKILL.md', 'a thought on a problem they raised, a link that answers a question,', 'a thought on a problem they raised, a resource that answers a question they asked,'),
+    ('skills/application-tracker/references/tracker-schema.md', '`pm` becomes the title in `PM_MEANS`, `&` becomes `and`', "`pm` becomes the user's kind of PM (below), `&` becomes `and`"),
+    ('skills/application-tracker/references/tracker-schema.md', 'try the sender\'s domain ("careers@fernhillhealth.com"),', "try the company name in the sender's email address (a careers address at Fernhill Health's own domain),"),
+    ('skills/find-jobs/references/classification-rubric.md', "`pm` to whatever the tracker's `PM_MEANS` says (set from the profile's target titles; product manager by default)", "`pm` to the user's kind of PM, the way the tracker does (from the profile's target titles; product manager by default)"),
+    ('skills/interview-guide-engine/SKILL.md', '(a booked round: the status and `next_date`, with `completed = False`)', '(a booked round: the status and `next_date`, with the furthest stage left as it is until the round happens)'),
+    ('skills/interview-guide-engine/SKILL.md', 'mark this round as happened (`completed = True`, so the furthest stage moves up and the old date clears)', 'mark this round as happened (the furthest stage moves up to it and its old date clears)'),
+    ('skills/contacts/SKILL.md', "1. If there's no export in the folder yet, walk the user through downloading it (steps in the schema file; about 10 minutes, done by them on LinkedIn).", "1. If there's no export in the folder yet, walk the user through requesting it (steps in the schema file; about 10 minutes, done by them on LinkedIn)."),
+    ('skills/contacts/SKILL.md', "2. Set the import's `SAME_FUNCTION` from the user's target function (the profile's target titles), then do the import. It reads", '2. Use the user\'s target function (the profile\'s target titles) for the `same-role` tag, then do the import, as "Import and match" in the schema file says. It reads'),
+    ('skills/contacts/SKILL.md', "On the first import (no `contacts.csv` in the user's folder yet), set `FIRST_IMPORT = True`.", "On the first import (no `contacts.csv` in the user's folder yet), start a new `contacts.csv` with the schema's header row."),
+    ('skills/contacts/references/contacts-schema.md', 'The user downloads it themselves; it takes a few minutes:', 'The user requests it themselves; it takes a few minutes:'),
+    ('skills/contacts/references/contacts-schema.md', '3. LinkedIn emails a download link, usually within about 10 minutes. The file inside is `Connections.csv`.', '3. LinkedIn emails them when the copy is ready, usually within about 10 minutes, with a link to get it. The file inside is `Connections.csv`.'),
+    ('skills/find-jobs/references/ats-feeds.md', "In Cowork, web fetch may only open links the user shared, and the shell follows the account's network settings; if neither can reach the feed,", "In Cowork, web fetch may only open links the user shared, and other web access follows the account's network settings; if nothing can reach the feed,"),
+    ('skills/find-jobs/references/ats-feeds.md', "In Codex, `curl` reaches the feeds only when the session has network access, which Codex's sandbox settings can turn off;", "In Codex, the feeds can be reached only when the session has network access, which Codex's permission settings can turn off;"),
+    ('skills/find-jobs/SKILL.md', 'loading the Chrome tools with ToolSearch (`query: "chrome", max_results: 20`) if they aren\'t loaded.', 'loading the Chrome tools first (search your tool list for "chrome") if they aren\'t loaded.'),
+    ('skills/your-materials/SKILL.md', "leading with that resume's hook.", "leading with that resume's strongest angle."),
+    ('skills/job-search-setup/references/ats-search-links.md', 'no infrastructure, no credentials.', 'no infrastructure, no sign-ins or keys.'),
 ]
 
 # (file, first line of the section to replace, first line after it or None for the end): replaced with a page from SRC
@@ -98,6 +156,7 @@ def _section(text: str, rel: str, start: str, end, page: str) -> str:
 def manifest() -> str:
     d = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     d["icon"] = "./" + ICON
+    d["version"] = VERSION
     return json.dumps(d, indent=2, ensure_ascii=False) + "\n"
 
 
@@ -117,6 +176,10 @@ def files() -> dict[str, str]:
     for rel, old, new in EDITS:
         if old not in out[rel]:
             raise SystemExit(f"directory edition: {rel}: edit no longer matches; update tools/directory_edition.py")
+        out[rel] = out[rel].replace(old, new)
+    for rel, old, new in POLICY_EDITS:
+        if out[rel].count(old) != 1:
+            raise SystemExit(f"directory edition: {rel}: policy edit no longer matches once; update tools/directory_edition.py")
         out[rel] = out[rel].replace(old, new)
     return out
 

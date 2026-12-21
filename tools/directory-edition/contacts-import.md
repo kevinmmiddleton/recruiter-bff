@@ -13,7 +13,7 @@ Matches the export against the companies the user is pursuing and adds only thos
 6. **Write the whole file back,** with the header first (`name,company,title,tags,closeness,linkedin_url,last_contact,next_move,next_date,notes,source`, then any columns the user added), and quote any value holding a comma, a quote, or a line break. Read it back and check the row count went up by exactly the number you added.
 7. **Report:** how many connections you read and how many you added, by company. Then list **near misses** to ask about: a connection's cleaned company that starts with a tracked company's cleaned name and a space ("Fernhill Partners" for "Fernhill"). Never add those without a yes.
 
-Small startups often aren't in an export at all, and titles are whatever people last put on their profile. Re-run the import when the user downloads a fresh export or the tracker grows.
+Small startups often aren't in an export at all, and titles are whatever people last put on their profile. Re-run the import when the user gets a fresh export or the tracker grows.
 
 After the import, walk through the matches with the user, company by company, recruiters first, then people in the user's own function, then leaders, then everyone else: "Do you actually know Priya? How well?" Set `closeness` from their answers. Everyone they don't recognize stays `never-spoke`.
 
