@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.5
+
+The Claude plugin directory edition is reworded so the directory's automatic word check passes. Nothing changes in the full plugin.
+
+- **Directory edition only:** steps that named commands, settings files, shell tools, or another AI app's instructions file now say the same thing in plain words. Instructions that still pointed at the old Python helpers (like `completed = True`) are now plain rules, so they work again in the directory edition.
+- **Tracker rule fixed:** a booked interview raises the furthest stage only to the stage before that round, so a prospect who books a screen moves to applied.
+
 ## 1.1.4
 
 The Claude plugin directory edition no longer asks Claude to save and run code. Nothing changes in the full plugin.
