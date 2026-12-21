@@ -34,7 +34,7 @@ When the user starts a conversation about reminders, add "Reminders: YYYY-MM-DD 
 - Never create a scheduled task without a clear yes and confirmed days and time.
 - Never let a scheduled task apply to anything, send anything, or contact anyone. Reminders and digests only.
 - Never promise a schedule fires when it can't. Say how it really runs.
-- Never save a file with PowerShell's `>` or `>>`: on Windows that writes a format other apps misread. Use the file tool, which writes UTF-8.
+- Always save files with the file tool, which writes UTF-8. On Windows, other ways of saving can write a format other apps misread.
 
 ## How schedules run in the Claude desktop app (say this every time you set one up)
 
@@ -58,7 +58,7 @@ If nothing is due, the reminder is one line plus the fresh-role links. Keep it s
 
 1. Ask which days and what time. Offer a sensible default: weekdays at 8:30am, or Monday, Wednesday, and Friday. "Every morning" or "every day" means all seven days (`30 8 * * *`). If a time could be morning or evening ("8:30"), assume morning and say so in your reply. Times are the computer's local time zone.
 2. Turn it into a cron expression in that local time: weekdays at 8:30 is `30 8 * * 1-5`; Mon and Thu at 8:30 is `30 8 * * 1,4`. If the scheduler offers only hourly, daily, weekly, or weekdays, a two-day schedule becomes one weekly task per chosen day (Mon at 8:30 and Thu at 8:30); create them that way and say so.
-3. Find the full path to the user's `job-search/` folder: the connected folder's path as the user's computer names it (the path the file tools use), plus `job-search/`, like `/Users/sam/Documents/Job search/job-search/`. In Cowork the shell runs on Anthropic's servers, so its `pwd` isn't the user's folder; don't use it. If the scheduling tool asks which folder the task works in, choose that same connected folder. The task starts fresh each time with no memory of this conversation, so the prompt must name the folder.
+3. Find the full path to the user's `job-search/` folder: the connected folder's path as the user's computer names it (the path the file tools use), plus `job-search/`, like `/Users/sam/Documents/Job search/job-search/`. In Cowork, your own working space runs on Anthropic's servers and isn't the user's folder; don't use its path. If the scheduling tool asks which folder the task works in, choose that same connected folder. The task starts fresh each time with no memory of this conversation, so the prompt must name the folder.
 4. Create the task with the scheduled-tasks tool (or one per day, as in step 2), using the prompt below with the path and the user's name filled in. Use the exact time the user asked for. Title it something the user will recognize, like "Job search check-in."
 5. Read back the time the task shows. If it differs from what the user asked (8:25 for 8:29), tell them the time it shows and that the scheduler set it; don't change it silently.
 6. Record the time the task shows in the Reminders status of `job-search/search-profile.md`: "Mon and Thu at 8:30am (created YYYY-MM-DD)".
@@ -162,7 +162,7 @@ says, so the next scan doesn't show them as new.
 
 ## In Codex
 
-Codex runs in two places, and only one can schedule. **Codex in the ChatGPT desktop app** has scheduled tasks (they appear under Scheduled in the app's sidebar). **The Codex CLI** (Codex in a terminal) has none. Check what this session actually has: a tool for creating scheduled tasks or automations. Don't guess from where you think you're running, and don't call Claude's scheduled-tasks tool names; they don't exist in Codex.
+Codex runs in two places, and only one can schedule. **Codex in the ChatGPT desktop app** has scheduled tasks (they appear under Scheduled in the app's sidebar). **The Codex CLI** has none. Check what this session actually has: a tool for creating scheduled tasks or automations. Don't guess from where you think you're running, and don't call Claude's scheduled-tasks tool names; they don't exist in Codex.
 
 Reminders and scans in Codex still read only the user's files and never send, apply, or contact anyone.
 
@@ -175,7 +175,7 @@ Set up reminders (section 1) and a scheduled scan (section 2) the same way, with
 3. **Use the confirmed days and time.** If the tool takes a recurrence rule, weekdays at 8:30am is `RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;BYHOUR=8;BYMINUTE=30`, and Mon and Thu is `BYDAY=MO,TH`.
 4. **Read back the schedule the tool returns** and tell the user exactly that. If it differs from what they asked, say so; don't change it silently.
 5. **Say how it runs, and where to find it.** OpenAI's help (October 2026) says a scheduled task that uses local files runs only while the computer is on and the ChatGPT desktop app is running. Tell the user that, plus what the tool's description adds, and where it lives: Scheduled, in the narrow bar of icons on the far left of the ChatGPT app (testers found it hard to spot). Each run starts a new chat, and a run can start a few minutes after the set time. Offer to check that the first one ran, the next time they open Codex after it. Don't promise a phone notification: if they want one, offer the calendar reminder too (2 under "When it can't", below), since their phone's calendar alerts them even when the computer is off. Reminders through Telegram or another chat app aren't built in; say so if they ask.
-6. **Say what the sandbox allows.** Scheduled tasks run with the user's default sandbox setting. A check-in only reads, so it works in any setting. A scheduled scan also fetches the watchlist feeds and adds to `scan-history.csv`; if the default setting is read-only or has network access off, those parts fail, and the digest says the watchlist wasn't available. Say that before creating a scan.
+6. **Say what Codex's permissions allow.** Scheduled tasks run with the user's default permission setting. A check-in only reads, so it works in any setting. A scheduled scan also fetches the watchlist feeds and adds to `scan-history.csv`; if the default setting is read-only or has network access off, those parts fail, and the digest says the watchlist wasn't available. Say that before creating a scan.
 7. **Record it** in the profile's Reminders status, as in section 1: "Mon and Thu at 8:30am (created YYYY-MM-DD, Codex)". A scheduled scan gets the Scheduled scan line the same way.
 
 "Change my reminders" and "stop my reminders" use the same tool to update, pause, or delete the task, after confirming, then update the profile. If the tool can't find the task, tell the user it's under Scheduled in the app's sidebar, where they can change or delete it themselves.
@@ -187,7 +187,7 @@ Say it once, plainly, with both halves: "I can't create scheduled tasks from her
 - **If the user named days and a time,** make the calendar reminder (2, below) right away: it's the reminder they asked for. Then offer the check-in when Codex opens (1) in one line, as the reply's one offer.
 - **If they didn't,** offer the check-in first, then the calendar reminder.
 
-**1. A check-in when Codex opens (start here).** Codex reads a file called `AGENTS.md` in the folder it's opened in at the start of every session. With a yes, add this section to `AGENTS.md` in the folder that holds `job-search/` (create the file if there isn't one; if the user opens Codex inside `job-search/` itself, put it there and drop the `job-search/` prefix). It's self-contained, so it works even in a session that never opens this skill:
+**1. A check-in when Codex opens (start here).** Codex reads its project instructions file (the one Codex looks for in the folder it's opened in) at the start of every session. With a yes, add this section to that instructions file in the folder that holds `job-search/` (create it, under the name Codex looks for, if there isn't one; if the user opens Codex inside `job-search/` itself, put it there and drop the `job-search/` prefix). It's self-contained, so it works even in a session that never opens this skill:
 
 ```
 ## Recruiter BFF check-in
@@ -214,7 +214,7 @@ change is refused, don't retry; just go on. Then answer what the user asked. If 
 
 Record it in the profile's Reminders section: "Codex check-in: on (set up YYYY-MM-DD), last run: never". Tell the user it runs the first time they open Codex in this folder each day, and only then. If Codex asks them to approve the date change each morning, approving it keeps the check-in to once a day.
 
-**2. A calendar reminder.** For a nudge on set days even when Codex is closed, ask which days and what time (same defaults as above), then write `job-search/check-in-reminder.ics`. If you can run commands on their computer, offer to open it for them (`open` on a Mac, `start` on Windows), which brings up their calendar's add screen; otherwise tell them to double-click it, with its full path. It adds a repeating event to their calendar (Apple Calendar, Outlook, or Google Calendar's import), and their phone's calendar alerts them too. Codex makes the file; the user confirms adding it. Fill in the start date (the next chosen day whose time hasn't passed yet, `YYYYMMDD`), the time (`HHMMSS`, local time), the days (`MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`), and the name of the folder that holds `job-search/`. Write it with Windows line endings (CRLF) if you can; most calendar apps also accept plain ones.
+**2. A calendar reminder.** For a nudge on set days even when Codex is closed, ask which days and what time (same defaults as above), then write `job-search/check-in-reminder.ics`. If you can open files on their computer, offer to open it for them, which brings up their calendar's add screen; otherwise tell them to double-click it, with its full path. It adds a repeating event to their calendar (Apple Calendar, Outlook, or Google Calendar's import), and their phone's calendar alerts them too. Codex makes the file; the user confirms adding it. Fill in the start date (the next chosen day whose time hasn't passed yet, `YYYYMMDD`), the time (`HHMMSS`, local time), the days (`MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`), and the name of the folder that holds `job-search/`. Write it with Windows line endings (CRLF) if you can; most calendar apps also accept plain ones.
 
 ```
 BEGIN:VCALENDAR
@@ -241,7 +241,7 @@ Record it in the Reminders section: "Calendar reminder: Mon and Thu at 8:30am (m
 
 **A scheduled scan in the Codex CLI:** there isn't one. Offer the check-in instead (it carries the fresh-role links), and "scan for jobs" whenever they're in Codex.
 
-**Changing or stopping:** "change my reminders" makes a new calendar file for the new days and time; "stop my reminders" removes the `AGENTS.md` section and tells them to delete the calendar event. Update the profile's Reminders status either way.
+**Changing or stopping:** "change my reminders" makes a new calendar file for the new days and time; "stop my reminders" removes the check-in section from Codex's instructions file and tells them to delete the calendar event. Update the profile's Reminders status either way.
 
 ## 3. A self-hosted pipeline
 
@@ -249,7 +249,7 @@ For someone who wants scans twice a day, every day, untouched, with matches text
 
 Don't build this inside Cowork. When the user asks what it would take, summarize the blueprint in `references/full-pipeline-blueprint.md`: the parts, the effort, the cost, and the upkeep. Offer the full blueprint if they're serious.
 
-The one-line version: an always-on computer runs a scheduled script that loads the job board in a headless browser, classifies each role with a cheap model call against the user's preferences, checks it against a running list, and sends matches by text or email, plus a tracker. Roughly $1 to $2 a month in model costs, a weekend or two to build, and ongoing upkeep when the job board changes its pages.
+The one-line version: an always-on computer runs a small program on a schedule that loads the job board in a browser it controls, sorts each role with a small, cheap AI model against the user's preferences, checks it against a running list, and sends matches by text or email, plus a tracker. Roughly $1 to $2 a month in model costs, a weekend or two to build, and ongoing upkeep when the job board changes its pages.
 
 ## How to talk about this
 
