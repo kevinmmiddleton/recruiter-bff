@@ -56,7 +56,7 @@ Older trackers have no `furthest_stage` or `next_date` columns. Add them on the 
 
 **Moving forward.** Screens, interviews, finals, offers: update `status` and `last_update`, and set `next_date` when there's a date ("screen Thursday" means this coming Thursday; work out the date from today and say it back with the weekday). Add a dated note with any context. If a prospect moves straight to a screen or later with no `date_applied` , ask when they applied and set it; if the recruiter reached out first, note that and set `source` to `recruiter`. Don't leave it blank without asking.
 
-**Booked vs. happened.** `furthest_stage` counts only rounds that have taken place. When a round is booked, set the status and `next_date` but leave `furthest_stage` where it is; when the user reports it happened (usually in a debrief), raise `furthest_stage` to that round's stage and clear its `next_date` (or set the next one). An accepted offer is `accepted`, and `furthest_stage` stays `offer`.
+**Booked vs. happened.** `furthest_stage` counts only rounds that have taken place. When a round is booked, set the status and `next_date`, and raise `furthest_stage` only to the stage before that round (a booked screen means at least `applied`); when the user reports it happened (usually in a debrief), raise `furthest_stage` to that round's stage and clear its `next_date` (or set the next one). An accepted offer is `accepted`, and `furthest_stage` stays `offer`.
 
 **Honest endings.**
 - The company said no: `rejected`.

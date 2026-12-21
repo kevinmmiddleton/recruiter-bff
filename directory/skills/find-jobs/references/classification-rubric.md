@@ -65,7 +65,7 @@ Adjust the same idea for other fields: the user's target titles and seniority se
 
 ## Checking against the tracker
 
-Normalize company and role the same way the tracker does (lowercase, drop punctuation, `sr` to `senior`, `pm` to the user's kind of PM, the way the tracker does (from the profile's target titles; product manager by default), `&` to `and`; keep seniority words).
+Normalize company and role the same way the tracker does: lowercase, drop punctuation, `sr` to `senior`, `pm` to the user's kind of PM (from the profile's target titles; product manager by default), `&` to `and`; keep seniority words.
 
 - **Same company, same role:** already tracked. Drop it from the list and count it in the "already tracked" tally.
 - **Same company, different role:** show it, tagged **New role at a company you know**, with one line of history from the tracker: "You applied for Senior PM in August; it closed after the recruiter screen." The user decides. A rejection for one role says little about another, and a company that liked them once is worth a look.
