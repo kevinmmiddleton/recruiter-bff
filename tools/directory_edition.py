@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "directory"
 SRC = ROOT / "tools" / "directory-edition"
 ICON_SRC = ROOT / "assets" / "brand" / "png" / "recruiter-bff-app-icon-1024.png"
-ICON = "assets/icon.png"
+ICON = ".claude-plugin/icon.png"
 # The edition's own version: a patch release can reword directory/ without a new full-plugin release.
-VERSION = "1.1.5"
+VERSION = "1.1.6"
 
 # (file, old, new): text this edition says differently. Each old must still match, or the build stops.
 EDITS = [
@@ -159,6 +159,8 @@ def manifest() -> str:
     d = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
     d["icon"] = "./" + ICON
     d["version"] = VERSION
+    # The directory lists Visionbort LLC as the publisher (Kevin, 2026-12-21).
+    d["author"] = {**d.get("author", {}), "name": "Visionbort LLC"}
     return json.dumps(d, indent=2, ensure_ascii=False) + "\n"
 
 
